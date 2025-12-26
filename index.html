@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>India Image Gallery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #000000;
+            color: #ffffff;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 20px;
+            color: #f5c542;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .info {
+            padding: 12px;
+        }
+
+        .info h3 {
+            margin: 0;
+            color: #f5c542;
+            font-size: 18px;
+        }
+
+        .info p {
+            font-size: 14px;
+            color: #ccc;
+            margin-top: 6px;
+        }
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 1000;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 70%;
+            border-radius: 10px;
+        }
+
+        .caption {
+            margin-top: 15px;
+            text-align: center;
+            max-width: 80%;
+        }
+
+        .caption h3 {
+            color: #f5c542;
+            margin-bottom: 5px;
+        }
+
+        .caption p {
+            color: #ddd;
+            font-size: 15px;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 35px;
+            color: #f5c542;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .card img {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<h1>Art Gallery</h1>
+
+<div class="gallery">
+    <div class="card">
+        <img src="raja_ravi_varma.jpg"
+             onclick="openLightbox(this.src,'Raja Ravi Varma')">
+        <div class="info">
+            <h3>Raja Ravi Varma Paintings</h3>
+            <p>A masterpiece.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="painting1.jpg"
+             onclick="openLightbox(this.src,'The River Severn ')">
+        <div class="info">
+            <h3>The River Severn </h3>
+            <p>Paul Sandby - The River Severn is the longest river in Great Britain, flowing through Wales and England. </p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="painting2.jpg"
+             onclick="openLightbox(this.src,'Flowers in a Metal Vase')">
+        <div class="info">
+            <h3>Flowers in a Metal Vase</h3>
+            <p>Flowers in a Metal Vase by the German Baroque still-life painter Abraham Mignon. </p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="painting3.jpg"
+             onclick="openLightbox(this.src,'Flower Still Life with a Timepiece')">
+        <div class="info">
+            <h3>Flower Still Life with a Timepiece</h3>
+            <p>Dutch Golden Age painter Willem van Aelst. </p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="kids1.png"
+             onclick="openLightbox(this.src,'Sunset by the bamboo clusters')">
+        <div class="info">
+            <h3>Sunset by the bamboo clusters</h3>
+            <p>Indian child prodigy artist Edmund Thomas Clint</p>
+        </div>
+    </div>
+    <div class="card">
+        <img src="kids3.png"
+             onclick="openLightbox(this.src,'drip-style artwork')">
+        <div class="info">
+            <h3>Drip-Style Artwork</h3>
+            <p>Advait Kolarkar - The painting style uses poured and splattered paint, reminiscent of artists like Jackson Pollock. </p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="kids4.png"
+             onclick="openLightbox(this.src,'Ms. Cube')">
+        <div class="info">
+            <h3>Ms. Cube</h3>
+            <p>Andres Valencia - Ms. Cube, is heavily influenced by Cubism and modern masters</p>
+        </div>
+    </div>
+</div>
+<div class="lightbox" id="lightbox">
+    <span class="close" onclick="closeLightbox()">&times;</span>
+    <img id="lightbox-img">
+    <div class="caption">
+        <h3 id="caption-title"></h3>
+        <p id="caption-text"></p>
+    </div>
+</div>
+
+<script>
+    function openLightbox(src, title, text) {
+        document.getElementById("lightbox").style.display = "flex";
+        document.getElementById("lightbox-img").src = src;
+        document.getElementById("caption-title").innerText = title;
+        document.getElementById("caption-text").innerText = text;
+    }
+
+    function closeLightbox() {
+        document.getElementById("lightbox").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
